@@ -1,0 +1,109 @@
+{
+  "name": "vscode-scip-elixir",
+  "displayName": "SCIP Elixir",
+  "description": "Elixir language support powered by scip-elixir LSP — fast go-to-definition, references, hover docs, rename, and symbol search",
+  "version": "0.1.0",
+  "publisher": "jonesvitolo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jsvitolo/vscode-scip-elixir"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:elixir",
+    "onLanguage:eex",
+    "onLanguage:html-eex",
+    "workspaceContains:**/mix.exs"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "SCIP Elixir",
+      "properties": {
+        "scipElixir.serverPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the scip-elixir binary. If empty, uses 'scip-elixir' from PATH."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "elixir",
+        "aliases": [
+          "Elixir",
+          "elixir"
+        ],
+        "extensions": [
+          ".ex",
+          ".exs"
+        ],
+        "filenames": [
+          "mix.lock"
+        ],
+        "configuration": "./elixir-language-configuration.json"
+      },
+      {
+        "id": "eex",
+        "aliases": [
+          "EEx",
+          "eex"
+        ],
+        "extensions": [
+          ".eex",
+          ".leex"
+        ],
+        "configuration": "./eex-language-configuration.json"
+      },
+      {
+        "id": "html-eex",
+        "aliases": [
+          "HTML (EEx)",
+          "html-eex"
+        ],
+        "extensions": [
+          ".html.eex",
+          ".html.leex"
+        ],
+        "configuration": "./eex-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "elixir",
+        "scopeName": "source.elixir",
+        "path": "./syntaxes/elixir.json"
+      },
+      {
+        "language": "eex",
+        "scopeName": "text.elixir",
+        "path": "./syntaxes/eex.json"
+      },
+      {
+        "language": "html-eex",
+        "scopeName": "text.html.elixir",
+        "path": "./syntaxes/html-eex.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0"
+  }
+}
